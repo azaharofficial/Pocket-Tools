@@ -5654,6 +5654,163 @@
       font-weight: 750;
     }
 
+    /* PF Calculator Sleek Compact Sub-Slabs & Grouped Fields */
+    #pfCalculatorSlab .util-body {
+      padding: 10px 13px 12px;
+      gap: 7px;
+    }
+    #pfCalculatorSlab .emi-inputs-grid {
+      gap: 7px;
+    }
+    #pfCalculatorSlab .dt-date-box {
+      padding: 5px 9px;
+      gap: 3px;
+    }
+    #pfCalculatorSlab .dt-date-input,
+    #pfCalculatorSlab .pt-date-trigger {
+      height: 27px;
+      font-size: 12px;
+    }
+    #pfCalculatorSlab .fx-sub-box {
+      padding: 4px 10px;
+      min-height: 32px;
+    }
+    #pfCalculatorSlab .fx-amt-input {
+      height: 22px;
+      font-size: 13.5px;
+    }
+    #pfCalculatorSlab .pt-sel-trigger {
+      height: 26px;
+      font-size: 12px;
+      padding: 0 9px;
+    }
+    .pf-group-box {
+      padding: 6px 9px 7px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--tile-border);
+      background: var(--input-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+    .pf-sub-field {
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--tile-border);
+      background: var(--tile-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .pf-sub-field .sub-label {
+      font-size: 9.5px;
+      white-space: nowrap;
+    }
+    .pf-sub-field input {
+      width: 100%;
+      min-width: 0;
+      height: 22px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 750;
+      text-align: left;
+    }
+    .pf-sub-field input:focus {
+      box-shadow: none;
+    }
+    .pf-sub-field.readonly {
+      background: var(--input-bg);
+      border-style: dashed;
+    }
+    .pf-auto-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 22px;
+      white-space: nowrap;
+    }
+    .pf-auto-val.accent {
+      color: var(--accent);
+    }
+    .pf-auto-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #pfCalculatorSlab .emi-result-trigger {
+      padding: 7px 11px;
+    }
+    #pfCalculatorSlab .hc-grid-3 {
+      gap: 6px;
+    }
+    #pfCalculatorSlab .hc-grid-3 .dt-mini-slab {
+      padding: 5px 5px;
+      gap: 1px;
+    }
+    #pfCalculatorSlab .hc-grid-3 .dt-mini-val {
+      font-size: 14px;
+    }
+    #pfCalculatorSlab #pfEpsSummaryCard {
+      padding: 7px 9px 8px;
+      gap: 6px;
+    }
+    #pfCalculatorSlab .zakat-compact-grid {
+      gap: 6px;
+    }
+    #pfCalculatorSlab .zakat-kpi-box {
+      padding: 6px 9px;
+      gap: 2px;
+    }
+    #pfCalculatorSlab .zakat-kpi-val {
+      font-size: 14.5px;
+    }
+
+    /* Sleek Compact Sub-Slabs for Inflation & SIP Calculators */
+    #inflationCalculatorSlab .util-body,
+    #sipCalculatorSlab .util-body {
+      padding: 10px 13px 12px;
+      gap: 7px;
+    }
+    #inflationCalculatorSlab .emi-inputs-grid,
+    #sipCalculatorSlab .emi-inputs-grid {
+      gap: 7px;
+    }
+    #inflationCalculatorSlab .fx-sub-box,
+    #sipCalculatorSlab .fx-sub-box {
+      padding: 4px 10px;
+      min-height: 32px;
+    }
+    #inflationCalculatorSlab .fx-amt-input,
+    #sipCalculatorSlab .fx-amt-input {
+      height: 22px;
+      font-size: 13.5px;
+    }
+    #inflationCalculatorSlab .emi-result-trigger,
+    #sipCalculatorSlab .emi-result-trigger {
+      padding: 7px 11px;
+    }
+    #inflationCalculatorSlab .hc-grid-3,
+    #sipCalculatorSlab .hc-grid-3 {
+      gap: 6px;
+    }
+    #inflationCalculatorSlab .hc-grid-3 .dt-mini-slab,
+    #sipCalculatorSlab .hc-grid-3 .dt-mini-slab {
+      padding: 5px 5px;
+      gap: 1px;
+    }
+    #inflationCalculatorSlab .hc-grid-3 .dt-mini-val,
+    #sipCalculatorSlab .hc-grid-3 .dt-mini-val {
+      font-size: 14px;
+    }
+
     /* Flash Animations */
     @keyframes flashUp { 0% { background-color: var(--green-soft); } 100% { background-color: transparent; } }
     @keyframes flashDown { 0% { background-color: var(--red-soft); } 100% { background-color: transparent; } }
@@ -6339,6 +6496,27 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </span>
           <span class="util-tile-label">Zakat Calculator</span>
+        </div>
+
+        <div role="button" tabindex="0" class="util-square-tile" id="sqTile-pf" data-slab-id="sq-pf" onclick="toggleUtilSlab('pf')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUtilSlab('pf');}">
+          <span class="util-tile-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span class="util-tile-label">PF Calculator</span>
+        </div>
+
+        <div role="button" tabindex="0" class="util-square-tile" id="sqTile-inflation" data-slab-id="sq-inflation" onclick="toggleUtilSlab('inflation')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUtilSlab('inflation');}">
+          <span class="util-tile-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </span>
+          <span class="util-tile-label">Inflation</span>
+        </div>
+
+        <div role="button" tabindex="0" class="util-square-tile" id="sqTile-sip" data-slab-id="sq-sip" onclick="toggleUtilSlab('sip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUtilSlab('sip');}">
+          <span class="util-tile-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          </span>
+          <span class="util-tile-label">SIP Calculator</span>
         </div>
 
         <div role="button" tabindex="0" class="util-square-tile" id="sqTile-age" data-slab-id="sq-age" onclick="toggleUtilSlab('age')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUtilSlab('age');}">
@@ -7054,6 +7232,389 @@
               </div>
 
               <div class="zakat-rule-note">Islamic Rule: 2.5% Zakat is obligatory if Net Zakatable Wealth meets or exceeds the Nisab threshold for 1 lunar year (Hawl). Gold &amp; Silver are valued live from Live Tools.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FULL SLAB: PF (PROVIDENT FUND / EPF & EPS) CALCULATOR -->
+        <section class="tile util-slab" id="pfCalculatorSlab">
+          <div class="tool-slab-head">
+            <span class="tool-slab-title"><span class="util-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>PF Calculator<span class="bullion-slab-sub">(EPF &amp; EPS)</span></span>
+            <button type="button" class="util-close-btn" onclick="closeUtilSlab()" title="Close">✕</button>
+          </div>
+
+          <div class="util-body">
+            <!-- Row 1: Date of Birth & Retirement Age -->
+            <div class="emi-inputs-grid">
+              <div class="dt-date-box">
+                <div class="dt-date-head">
+                  <span class="sub-label">Date of Birth</span>
+                  <span class="uc-result-unit tabular" id="pfCurrentAgeBadge">31 yrs</span>
+                </div>
+                <input type="date" class="dt-date-input tabular" id="pfDob" value="1995-01-01" oninput="renderPfCalculator()" onchange="renderPfCalculator()" />
+              </div>
+              <div class="dt-date-box">
+                <div class="dt-date-head">
+                  <span class="sub-label">Retire Age (Yrs)</span>
+                  <span class="uc-result-unit tabular" id="pfRetireDateBadge">Jan 2053</span>
+                </div>
+                <input type="number" class="dt-date-input tabular" id="pfRetireAge" value="58" min="18" max="75" step="1" oninput="renderPfCalculator()" placeholder="58" style="text-align:right;" />
+              </div>
+            </div>
+
+            <!-- Row 2: Basic + DA & Interest Rate -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label">Basic + DA (₹)</span>
+                <input type="number" class="fx-amt-input tabular" id="pfBasicSalary" value="50000" min="0" step="any" oninput="renderPfCalculator()" placeholder="50000" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">EPF Rate (% p.a.)</span>
+                <input type="number" class="fx-amt-input tabular" id="pfInterestRate" value="8.25" min="0" max="30" step="0.05" oninput="renderPfCalculator()" placeholder="8.25" />
+              </div>
+            </div>
+
+            <!-- Row 3: EPF Contribution (Editable Employee % + Auto Non-Editable Employer EPF & EPS Split) -->
+            <div class="pf-group-box">
+              <div class="dt-date-head">
+                <span class="sub-label">EPF Contribution</span>
+                <span class="uc-result-unit tabular" id="pfEmprAutoTag">Employer: 12% Auto</span>
+              </div>
+              <div class="hc-grid-3 tabular">
+                <div class="pf-sub-field">
+                  <span class="sub-label">Employee (%)</span>
+                  <input type="number" class="tabular" id="pfEmpPct" value="12" min="0" max="100" step="0.1" oninput="renderPfCalculator()" placeholder="12" />
+                  <span class="pf-auto-sub" id="pfEmpMoAmt">₹6,000/mo</span>
+                </div>
+                <div class="pf-sub-field readonly" title="Auto-calculated: Employer 12% minus capped EPS share (non-editable)">
+                  <span class="sub-label">Empr. EPF</span>
+                  <span class="pf-auto-val accent" id="pfEmprEpfAutoPct">7.83%</span>
+                  <span class="pf-auto-sub" id="pfEmprEpfMoAmt">₹3,917/mo</span>
+                </div>
+                <div class="pf-sub-field readonly" title="Auto-calculated: 8.33% up to EPS wage cap until age 58 (non-editable)">
+                  <span class="sub-label">Empr. EPS</span>
+                  <span class="pf-auto-val" id="pfEmprEpsAutoPct">4.17%</span>
+                  <span class="pf-auto-sub" id="pfEmprEpsMoAmt">₹2,083/mo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 4: Existing Balance (EPF & EPS) -->
+            <div class="pf-group-box">
+              <span class="sub-label">Existing Balance</span>
+              <div class="emi-inputs-grid">
+                <div class="pf-sub-field">
+                  <span class="sub-label">EPF (₹)</span>
+                  <input type="number" class="tabular" id="pfExistingBal" value="0" min="0" step="any" oninput="renderPfCalculator()" placeholder="0" />
+                </div>
+                <div class="pf-sub-field">
+                  <span class="sub-label">EPS (₹)</span>
+                  <input type="number" class="tabular" id="pfExistingEps" value="0" min="0" step="any" oninput="renderPfCalculator()" placeholder="0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 5: Annual Salary Hike & Prior Service Years -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label">Annual Hike (%)</span>
+                <input type="number" class="fx-amt-input tabular" id="pfSalaryHike" value="5" min="0" max="50" step="0.5" oninput="renderPfCalculator()" placeholder="5" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">Prior Service (Yr)</span>
+                <input type="number" class="fx-amt-input tabular" id="pfPriorService" value="0" min="0" max="40" step="0.5" oninput="renderPfCalculator()" placeholder="0" />
+              </div>
+            </div>
+
+            <!-- Row 6: EPS Wage Cap -->
+            <div class="fx-sub-box" style="gap:8px;">
+              <span class="sub-label">EPS Wage Cap</span>
+              <div style="flex:1; min-width:0; max-width:190px;">
+                <select id="pfEpsCeiling" onchange="renderPfCalculator()" aria-label="EPS Wage Ceiling">
+                  <option value="25000" selected>₹25,000 (2026)</option>
+                  <option value="15000">₹15,000 (Old)</option>
+                  <option value="0">Uncapped</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Primary Result Trigger: Total EPF Corpus -->
+            <button type="button" class="emi-result-trigger" id="pfResultTrigger" onclick="togglePfSchedule()" aria-expanded="false" title="Click to show or hide EPF breakdown & yearly schedule">
+              <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                <span class="sub-label">Total EPF Corpus</span>
+                <span class="result-price" id="pfTotalCorpusVal">₹0</span>
+              </div>
+              <div class="emi-result-right">
+                <span class="emi-chevron" id="pfScheduleToggleTag">Details ▾</span>
+                <span class="uc-result-unit" id="pfTenureTag">27 yrs</span>
+              </div>
+            </button>
+
+            <!-- Compact 3-Column EPF Breakdown Strip -->
+            <div class="hc-grid-3 tabular">
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="pfEmpTotalShort">₹0</span>
+                <span class="dt-mini-lbl">Employee EPF</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="pfEmprTotalShort">₹0</span>
+                <span class="dt-mini-lbl">Employer EPF</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val accent" id="pfIntTotalShort">₹0</span>
+                <span class="dt-mini-lbl">EPF Interest</span>
+              </div>
+            </div>
+
+            <!-- EPS Fund & Expected Monthly Pension Slab -->
+            <div class="dt-diff-slab tabular" id="pfEpsSummaryCard">
+              <div class="dt-diff-head">
+                <span class="sub-label">EPS Pension Fund (8.33%)</span>
+                <span class="zakat-status-pill due" id="pfEpsStatusPill">Eligible</span>
+              </div>
+
+              <div class="zakat-compact-grid">
+                <div class="zakat-kpi-box" style="background:var(--tile-bg);">
+                  <span class="sub-label">Expected Pension</span>
+                  <span class="zakat-kpi-val accent" id="pfEpsMonthlyPension">₹0 / mo</span>
+                  <span class="hc-kpi-sub" id="pfEpsPensionSub">From age 58</span>
+                </div>
+                <div class="zakat-kpi-box" style="background:var(--tile-bg);">
+                  <span class="sub-label">Total EPS Fund</span>
+                  <span class="zakat-kpi-val" id="pfEpsFundTotal">₹0</span>
+                  <span class="hc-kpi-sub" id="pfEpsContribSub">₹0 / mo contrib.</span>
+                </div>
+                <div class="zakat-kpi-box" style="background:var(--tile-bg);">
+                  <span class="sub-label">Pensionable Salary</span>
+                  <span class="zakat-kpi-val" id="pfEpsSalaryBase">₹25,000</span>
+                  <span class="hc-kpi-sub">Last 60m avg (capped)</span>
+                </div>
+                <div class="zakat-kpi-box" style="background:var(--tile-bg);">
+                  <span class="sub-label">Pensionable Service</span>
+                  <span class="zakat-kpi-val" id="pfEpsServiceVal">0 yrs</span>
+                  <span class="hc-kpi-sub" id="pfEpsBonusSub">Min 10 yrs for pension</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Details Drawer: Donut Chart + Yearly EPF & EPS Schedule -->
+            <div class="emi-schedule-drawer" id="pfScheduleDrawer">
+              <div class="emi-pie-card tabular">
+                <div class="emi-pie-svg-wrap">
+                  <svg id="pfPieSvg" width="104" height="104" viewBox="0 0 120 120" aria-label="EPF Corpus Breakdown Pie Chart"></svg>
+                </div>
+                <div class="emi-pie-legend" id="pfPieLegend"></div>
+              </div>
+
+              <div class="emi-table-wrap">
+                <table class="emi-table tabular" aria-label="Yearly EPF and EPS Growth Schedule">
+                  <thead>
+                    <tr>
+                      <th>Yr</th>
+                      <th>FY</th>
+                      <th>Age</th>
+                      <th>Opening</th>
+                      <th>Employee</th>
+                      <th>Empr EPF</th>
+                      <th>EPS (8.33%)</th>
+                      <th>Interest</th>
+                      <th>Closing</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pfScheduleBody"></tbody>
+                  <tfoot id="pfScheduleFoot"></tfoot>
+                </table>
+              </div>
+
+              <div class="zakat-rule-note">Follows EPFO Para 60 rules: interest is calculated monthly on the opening running balance (new deposits earn from the following month) and credited/compounded annually on March 31 (Apr–Mar FY). Employer's 8.33% up to the EPS cap goes to EPS (until age 58) &amp; the rest to EPF. Monthly Pension = (Pensionable Salary × Pensionable Service) ÷ 70 (+2 bonus yrs for ≥20 yrs service, max 35 yrs; min ₹1,000/mo).</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FULL SLAB: INFLATION CALCULATOR -->
+        <section class="tile util-slab" id="inflationCalculatorSlab">
+          <div class="tool-slab-head">
+            <span class="tool-slab-title"><span class="util-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>Inflation</span>
+            <div style="display:inline-flex; align-items:center; gap:6px;">
+              <div class="calc-mode-seg" role="tablist" aria-label="Inflation Mode">
+                <button type="button" class="calc-mode-btn active" id="infModeFuture" onclick="setInflationMode('future')">Future Cost</button>
+                <button type="button" class="calc-mode-btn" id="infModePower" onclick="setInflationMode('power')">Worth Today</button>
+              </div>
+              <button type="button" class="util-close-btn" onclick="closeUtilSlab()" title="Close">✕</button>
+            </div>
+          </div>
+
+          <div class="util-body">
+            <!-- Row 1: Amount -->
+            <div class="fx-sub-box">
+              <span class="sub-label" id="infAmountLabel">Present Cost (₹)</span>
+              <input type="number" class="fx-amt-input tabular" id="infAmount" value="100000" min="0" step="any" oninput="renderInflationCalculator()" placeholder="100000" />
+            </div>
+
+            <!-- Row 2: Inflation Rate & Years -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label">Inflation (% p.a.)</span>
+                <input type="number" class="fx-amt-input tabular" id="infRate" value="6" min="0" max="50" step="0.1" oninput="renderInflationCalculator()" placeholder="6" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">Years</span>
+                <input type="number" class="fx-amt-input tabular" id="infYears" value="10" min="1" max="60" step="1" oninput="renderInflationCalculator()" placeholder="10" />
+              </div>
+            </div>
+
+            <!-- Primary Result Trigger -->
+            <button type="button" class="emi-result-trigger" id="infResultTrigger" onclick="toggleInflationSchedule()" aria-expanded="false" title="Click to show or hide chart &amp; yearly inflation schedule">
+              <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                <span class="sub-label" id="infPrimaryLabel">Future Cost</span>
+                <span class="result-price" id="infPrimaryVal">₹0</span>
+              </div>
+              <div class="emi-result-right">
+                <span class="emi-chevron" id="infScheduleToggleTag">Details ▾</span>
+                <span class="uc-result-unit" id="infTenureTag">10 yrs</span>
+              </div>
+            </button>
+
+            <!-- Compact 3-Column Strip -->
+            <div class="hc-grid-3 tabular">
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="infBaseShort">₹0</span>
+                <span class="dt-mini-lbl" id="infBaseLbl">Today's Cost</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val accent" id="infImpactShort">₹0</span>
+                <span class="dt-mini-lbl" id="infImpactLbl">Cost Rise</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="infFactorShort">1.00×</span>
+                <span class="dt-mini-lbl" id="infFactorLbl">Multiplier</span>
+              </div>
+            </div>
+
+            <!-- Collapsible Details Drawer: Donut Chart + Yearly Table -->
+            <div class="emi-schedule-drawer" id="infScheduleDrawer">
+              <div class="emi-pie-card tabular">
+                <div class="emi-pie-svg-wrap">
+                  <svg id="infPieSvg" width="104" height="104" viewBox="0 0 120 120" aria-label="Inflation Breakdown Pie Chart"></svg>
+                </div>
+                <div class="emi-pie-legend" id="infPieLegend"></div>
+              </div>
+
+              <div class="emi-table-wrap">
+                <table class="emi-table tabular" aria-label="Yearly Inflation Projection" style="min-width:420px;">
+                  <thead>
+                    <tr>
+                      <th>Yr</th>
+                      <th>Year</th>
+                      <th id="infColMain">Future Cost</th>
+                      <th id="infColImpact">Cost Rise</th>
+                      <th>Cumul. %</th>
+                    </tr>
+                  </thead>
+                  <tbody id="infScheduleBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FULL SLAB: SIP / LUMPSUM CALCULATOR -->
+        <section class="tile util-slab" id="sipCalculatorSlab">
+          <div class="tool-slab-head">
+            <span class="tool-slab-title"><span class="util-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>SIP Calculator</span>
+            <div style="display:inline-flex; align-items:center; gap:6px;">
+              <div class="calc-mode-seg" role="tablist" aria-label="SIP Mode">
+                <button type="button" class="calc-mode-btn active" id="sipModeSip" onclick="setSipMode('sip')">SIP</button>
+                <button type="button" class="calc-mode-btn" id="sipModeLump" onclick="setSipMode('lumpsum')">Lumpsum</button>
+              </div>
+              <button type="button" class="util-close-btn" onclick="closeUtilSlab()" title="Close">✕</button>
+            </div>
+          </div>
+
+          <div class="util-body">
+            <!-- Row 1: Monthly SIP / Lumpsum & Expected Return -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label" id="sipAmountLabel">Monthly SIP (₹)</span>
+                <input type="number" class="fx-amt-input tabular" id="sipAmount" value="10000" min="0" step="any" oninput="renderSipCalculator()" placeholder="10000" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">Return (% p.a.)</span>
+                <input type="number" class="fx-amt-input tabular" id="sipRate" value="12" min="0" max="50" step="0.1" oninput="renderSipCalculator()" placeholder="12" />
+              </div>
+            </div>
+
+            <!-- Row 2: Years & Annual Step-Up % -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label">Time (Yrs)</span>
+                <input type="number" class="fx-amt-input tabular" id="sipYears" value="15" min="1" max="50" step="1" oninput="renderSipCalculator()" placeholder="15" />
+              </div>
+              <div class="fx-sub-box" id="sipStepUpBox">
+                <span class="sub-label">Step-Up (% / yr)</span>
+                <input type="number" class="fx-amt-input tabular" id="sipStepUp" value="0" min="0" max="50" step="1" oninput="renderSipCalculator()" placeholder="0" />
+              </div>
+            </div>
+
+            <!-- Row 3: Optional Inflation Adjustment -->
+            <div class="fx-sub-box">
+              <span class="sub-label">Inflation Adjust (% p.a., Optional)</span>
+              <input type="number" class="fx-amt-input tabular" id="sipInflation" value="0" min="0" max="30" step="0.5" oninput="renderSipCalculator()" placeholder="0" style="max-width:96px;" />
+            </div>
+
+            <!-- Primary Result Trigger: Total Value -->
+            <button type="button" class="emi-result-trigger" id="sipResultTrigger" onclick="toggleSipSchedule()" aria-expanded="false" title="Click to show or hide chart &amp; yearly SIP schedule">
+              <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                <span class="sub-label">Expected Corpus</span>
+                <span class="result-price" id="sipTotalVal">₹0</span>
+              </div>
+              <div class="emi-result-right">
+                <span class="emi-chevron" id="sipScheduleToggleTag">Details ▾</span>
+                <span class="uc-result-unit" id="sipTenureTag">15 yrs</span>
+              </div>
+            </button>
+
+            <!-- Compact 3-Column Strip -->
+            <div class="hc-grid-3 tabular">
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="sipInvestedShort">₹0</span>
+                <span class="dt-mini-lbl">Invested</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val accent" id="sipReturnsShort">₹0</span>
+                <span class="dt-mini-lbl">Est. Returns</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="sipThirdShort">0%</span>
+                <span class="dt-mini-lbl" id="sipThirdLbl">Abs. Return</span>
+              </div>
+            </div>
+
+            <!-- Collapsible Details Drawer: Donut Chart + Yearly Growth Schedule -->
+            <div class="emi-schedule-drawer" id="sipScheduleDrawer">
+              <div class="emi-pie-card tabular">
+                <div class="emi-pie-svg-wrap">
+                  <svg id="sipPieSvg" width="104" height="104" viewBox="0 0 120 120" aria-label="SIP Corpus Breakdown Pie Chart"></svg>
+                </div>
+                <div class="emi-pie-legend" id="sipPieLegend"></div>
+              </div>
+
+              <div class="emi-table-wrap">
+                <table class="emi-table tabular" aria-label="Yearly SIP Growth Schedule" style="min-width:480px;">
+                  <thead>
+                    <tr>
+                      <th>Yr</th>
+                      <th>Year</th>
+                      <th>Annual Inv.</th>
+                      <th>Total Inv.</th>
+                      <th>Est. Returns</th>
+                      <th>Total Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sipScheduleBody"></tbody>
+                  <tfoot id="sipScheduleFoot"></tfoot>
+                </table>
+              </div>
             </div>
           </div>
         </section>
@@ -9812,6 +10373,26 @@
         emiRoi: document.getElementById("emiRoi")?.value || "9.5",
         emiMonths: document.getElementById("emiMonths")?.value || "60",
         emiStartDate: document.getElementById("emiStartDate")?.value || "",
+        pfDob: document.getElementById("pfDob")?.value || "1995-01-01",
+        pfBasicSalary: document.getElementById("pfBasicSalary")?.value || "50000",
+        pfInterestRate: document.getElementById("pfInterestRate")?.value || "8.25",
+        pfRetireAge: document.getElementById("pfRetireAge")?.value || "58",
+        pfEmpPct: document.getElementById("pfEmpPct")?.value || "12",
+        pfExistingBal: document.getElementById("pfExistingBal")?.value || "0",
+        pfExistingEps: document.getElementById("pfExistingEps")?.value || "0",
+        pfSalaryHike: document.getElementById("pfSalaryHike")?.value || "5",
+        pfEpsCeiling: document.getElementById("pfEpsCeiling")?.value || "25000",
+        pfPriorService: document.getElementById("pfPriorService")?.value || "0",
+        infMode: inflationMode,
+        infAmount: document.getElementById("infAmount")?.value || "100000",
+        infRate: document.getElementById("infRate")?.value || "6",
+        infYears: document.getElementById("infYears")?.value || "10",
+        sipMode: sipCalcMode,
+        sipAmount: document.getElementById("sipAmount")?.value || "10000",
+        sipRate: document.getElementById("sipRate")?.value || "12",
+        sipYears: document.getElementById("sipYears")?.value || "15",
+        sipStepUp: document.getElementById("sipStepUp")?.value || "0",
+        sipInflation: document.getElementById("sipInflation")?.value || "0",
         ageDob: document.getElementById("ageDob")?.value || "",
         ageEndDate: document.getElementById("ageEndDate")?.value || "",
         daysStartDate: document.getElementById("daysStartDate")?.value || "",
@@ -9927,6 +10508,26 @@
       setVal("emiRoi", data.emiRoi);
       setVal("emiMonths", data.emiMonths);
       if (data.emiStartDate) setVal("emiStartDate", data.emiStartDate);
+      if (data.pfDob) setVal("pfDob", data.pfDob);
+      setVal("pfBasicSalary", data.pfBasicSalary);
+      setVal("pfInterestRate", data.pfInterestRate);
+      setVal("pfRetireAge", data.pfRetireAge);
+      setVal("pfEmpPct", data.pfEmpPct);
+      setVal("pfExistingBal", data.pfExistingBal);
+      setVal("pfExistingEps", data.pfExistingEps);
+      setVal("pfSalaryHike", data.pfSalaryHike);
+      if (data.pfEpsCeiling !== undefined) setVal("pfEpsCeiling", data.pfEpsCeiling);
+      setVal("pfPriorService", data.pfPriorService);
+      if (data.infMode === "future" || data.infMode === "power") inflationMode = data.infMode;
+      setVal("infAmount", data.infAmount);
+      setVal("infRate", data.infRate);
+      setVal("infYears", data.infYears);
+      if (data.sipMode === "sip" || data.sipMode === "lumpsum") sipCalcMode = data.sipMode;
+      setVal("sipAmount", data.sipAmount);
+      setVal("sipRate", data.sipRate);
+      setVal("sipYears", data.sipYears);
+      setVal("sipStepUp", data.sipStepUp);
+      setVal("sipInflation", data.sipInflation);
       if (data.ageDob) setVal("ageDob", data.ageDob);
       if (data.ageEndDate) setVal("ageEndDate", data.ageEndDate);
       if (data.daysStartDate) setVal("daysStartDate", data.daysStartDate);
@@ -11890,6 +12491,9 @@
         calcJustEvaluated = false;
         updateCalcDisplay();
       renderEmiCalculator();
+      renderPfCalculator();
+      renderInflationCalculator();
+      renderSipCalculator();
       renderZakatCalculator();
         return;
       }
@@ -12081,6 +12685,9 @@
         stopwatch: "stopwatchSlab",
         emi: "emiCalculatorSlab",
         zakat: "zakatCalculatorSlab",
+        pf: "pfCalculatorSlab",
+        inflation: "inflationCalculatorSlab",
+        sip: "sipCalculatorSlab",
         age: "ageCalculatorSlab",
         days: "daysCalculatorSlab",
         dayfinder: "dayFinderSlab",
@@ -12104,6 +12711,9 @@
       if (toolKey === "stopwatch") renderStopwatchUI();
       if (toolKey === "emi") renderEmiCalculator();
       if (toolKey === "zakat") renderZakatCalculator();
+      if (toolKey === "pf") renderPfCalculator();
+      if (toolKey === "inflation") renderInflationCalculator();
+      if (toolKey === "sip") renderSipCalculator();
       if (toolKey === "age") renderAgeCalculator();
       if (toolKey === "days") renderDaysCalculator();
       if (toolKey === "dayfinder") renderDayFinder();
@@ -12116,11 +12726,11 @@
       activeUtilTool = null;
       const wrap = document.getElementById("utilExpandedWrap");
       if (wrap) wrap.classList.remove("open");
-      ["unitConverterSlab", "calculatorSlab", "compassSlab", "scannerSlab", "healthCalculatorSlab", "romanConverterSlab", "countdownSlab", "stopwatchSlab", "emiCalculatorSlab", "zakatCalculatorSlab", "ageCalculatorSlab", "daysCalculatorSlab", "dayFinderSlab", "lunarCalendarSlab", "calendarSlab"].forEach(id => {
+      ["unitConverterSlab", "calculatorSlab", "compassSlab", "scannerSlab", "healthCalculatorSlab", "romanConverterSlab", "countdownSlab", "stopwatchSlab", "emiCalculatorSlab", "zakatCalculatorSlab", "pfCalculatorSlab", "inflationCalculatorSlab", "sipCalculatorSlab", "ageCalculatorSlab", "daysCalculatorSlab", "dayFinderSlab", "lunarCalendarSlab", "calendarSlab"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove("open");
       });
-      ["sqTile-uc", "sqTile-calc", "sqTile-compass", "sqTile-scanner", "sqTile-health", "sqTile-roman", "sqTile-countdown", "sqTile-stopwatch", "sqTile-emi", "sqTile-zakat", "sqTile-age", "sqTile-days", "sqTile-dayfinder", "sqTile-lunar", "sqTile-calendar"].forEach(id => {
+      ["sqTile-uc", "sqTile-calc", "sqTile-compass", "sqTile-scanner", "sqTile-health", "sqTile-roman", "sqTile-countdown", "sqTile-stopwatch", "sqTile-emi", "sqTile-zakat", "sqTile-pf", "sqTile-inflation", "sqTile-sip", "sqTile-age", "sqTile-days", "sqTile-dayfinder", "sqTile-lunar", "sqTile-calendar"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove("active");
       });
@@ -15159,6 +15769,714 @@
     }
 
     /* =====================================================================
+       PF (PROVIDENT FUND / EPF & EPS) CALCULATOR
+       ===================================================================== */
+    let pfScheduleOpen = false;
+
+    function togglePfSchedule() {
+      pfScheduleOpen = !pfScheduleOpen;
+      const drawer = document.getElementById("pfScheduleDrawer");
+      const trig = document.getElementById("pfResultTrigger");
+      const tag = document.getElementById("pfScheduleToggleTag");
+      if (drawer) drawer.classList.toggle("open", pfScheduleOpen);
+      if (trig) {
+        trig.classList.toggle("open", pfScheduleOpen);
+        trig.setAttribute("aria-expanded", String(pfScheduleOpen));
+      }
+      if (tag) tag.textContent = pfScheduleOpen ? "Details ▴" : "Details ▾";
+      if (pfScheduleOpen) renderPfCalculator();
+    }
+
+    function fmtInrCompact(val) {
+      const n = Number(val) || 0;
+      if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2) + " Cr";
+      if (n >= 100000) return "₹" + (n / 100000).toFixed(2) + " L";
+      return fmtINR(Math.round(n));
+    }
+
+    function renderPfPieChart(opening, empSum, emprSum, intSum) {
+      const svg = document.getElementById("pfPieSvg");
+      const legend = document.getElementById("pfPieLegend");
+      if (!svg || !legend) return;
+
+      const total = opening + empSum + emprSum + intSum;
+      const r = 42;
+      const cx = 60, cy = 60;
+      const circ = 2 * Math.PI * r;
+
+      const cEmp = "#3b82f6";
+      const cEmpr = "#14b8a6";
+      const cInt = "#22c55e";
+      const cOpen = "#f59e0b";
+
+      if (total <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--tile-border)" stroke-width="18"></circle>`;
+        legend.innerHTML = `<div class="emi-leg-row"><span class="emi-leg-left">Enter valid PF details</span></div>`;
+        return;
+      }
+
+      const slices = [
+        { label: "Employee EPF", val: empSum, color: cEmp },
+        { label: "Employer EPF", val: emprSum, color: cEmpr },
+        { label: "EPF Interest", val: intSum, color: cInt }
+      ];
+      if (opening > 0) {
+        slices.unshift({ label: "Existing EPF", val: opening, color: cOpen });
+      }
+
+      let offset = 0;
+      const circles = slices.map(s => {
+        const len = (s.val / total) * circ;
+        const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"></circle>`;
+        offset += len;
+        return el;
+      }).join("");
+
+      svg.innerHTML = `<g transform="rotate(-90 ${cx} ${cy})">${circles}</g>` +
+        `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="700">EPF CORPUS</text>` +
+        `<text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="800">${fmtInrCompact(total)}</text>`;
+
+      const rows = slices.map(s => {
+        const pct = ((s.val / total) * 100).toFixed(1);
+        return `<div class="emi-leg-row">
+          <span class="emi-leg-left"><span class="emi-leg-dot" style="background:${s.color};"></span>${s.label}</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(s.val))}<span class="emi-leg-pct">(${pct}%)</span></span>
+        </div>`;
+      }).join("");
+
+      legend.innerHTML = rows + `
+        <div class="emi-leg-row emi-leg-total">
+          <span class="emi-leg-left">Total EPF Corpus</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(total))}</span>
+        </div>`;
+    }
+
+    function renderPfCalculator() {
+      const dobEl = document.getElementById("pfDob");
+      if (dobEl && !dobEl.value) dobEl.value = "1995-01-01";
+      if (typeof syncCustomDateTrigger === "function") syncCustomDateTrigger("pfDob");
+      const epsCapSel = document.getElementById("pfEpsCeiling");
+      if (epsCapSel && typeof syncCustomSelect === "function") syncCustomSelect(epsCapSel);
+
+      const dobDt = parseYmdDate(dobEl?.value || "1995-01-01") || new Date(1995, 0, 1);
+      const basic = Math.max(0, parseFloat(document.getElementById("pfBasicSalary")?.value) || 0);
+      const roi = Math.max(0, parseFloat(document.getElementById("pfInterestRate")?.value) || 0);
+      const retAge = Math.max(18, Math.min(75, parseInt(document.getElementById("pfRetireAge")?.value, 10) || 58));
+      const empPct = Math.max(0, parseFloat(document.getElementById("pfEmpPct")?.value) || 0);
+      const emprTotalPct = 12; // Statutory EPFO 12% employer contribution (auto-split into EPS & EPF)
+      const existing = Math.max(0, parseFloat(document.getElementById("pfExistingBal")?.value) || 0);
+      const existingEps = Math.max(0, parseFloat(document.getElementById("pfExistingEps")?.value) || 0);
+      const hike = Math.max(0, parseFloat(document.getElementById("pfSalaryHike")?.value) || 0);
+      const epsCapVal = parseFloat(epsCapSel?.value ?? "25000");
+      const epsCap = isNaN(epsCapVal) ? 25000 : epsCapVal; // 0 means uncapped
+      const priorService = Math.max(0, parseFloat(document.getElementById("pfPriorService")?.value) || 0);
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const curDiff = computeYmdDiff(dobDt, today);
+      const curAgeYears = Math.max(0, curDiff.years);
+
+      const retireDt = new Date(dobDt.getFullYear() + retAge, dobDt.getMonth(), dobDt.getDate());
+      const epsCutoffDt = new Date(dobDt.getFullYear() + 58, dobDt.getMonth(), dobDt.getDate());
+
+      const ageBadge = document.getElementById("pfCurrentAgeBadge");
+      if (ageBadge) ageBadge.textContent = `${curAgeYears}y ${curDiff.months}m`;
+      const retBadge = document.getElementById("pfRetireDateBadge");
+      if (retBadge) retBadge.textContent = `${MONTHS_SHORT[retireDt.getMonth()]} ${retireDt.getFullYear()}`;
+
+      let totalMonths = (retireDt.getFullYear() - today.getFullYear()) * 12 + (retireDt.getMonth() - today.getMonth());
+      if (retireDt.getDate() < today.getDate()) totalMonths -= 1;
+      totalMonths = Math.max(0, Math.min(totalMonths, 720));
+
+      const corpusEl = document.getElementById("pfTotalCorpusVal");
+      const tagEl = document.getElementById("pfTenureTag");
+      const empShortEl = document.getElementById("pfEmpTotalShort");
+      const emprShortEl = document.getElementById("pfEmprTotalShort");
+      const intShortEl = document.getElementById("pfIntTotalShort");
+      const tbody = document.getElementById("pfScheduleBody");
+      const tfoot = document.getElementById("pfScheduleFoot");
+      const epsStatusPill = document.getElementById("pfEpsStatusPill");
+      const epsPensionEl = document.getElementById("pfEpsMonthlyPension");
+      const epsPensionSubEl = document.getElementById("pfEpsPensionSub");
+      const epsFundEl = document.getElementById("pfEpsFundTotal");
+      const epsContribSubEl = document.getElementById("pfEpsContribSub");
+      const epsSalaryBaseEl = document.getElementById("pfEpsSalaryBase");
+      const epsServiceValEl = document.getElementById("pfEpsServiceVal");
+      const epsBonusSubEl = document.getElementById("pfEpsBonusSub");
+      if (!corpusEl) return;
+
+      const monthlyRate = (roi / 100) / 12;
+      let balance = existing;
+      let totalEmp = 0;
+      let totalEmprEpf = 0;
+      let futureEps = 0;
+      let totalInt = 0;
+      let epsContribMonths = 0;
+      const epsWageHistory = [];
+      const rowsHtml = [];
+
+      // Official EPFO Para 60 Engine:
+      // - Financial Year runs April (month 3) to March (month 2)
+      // - Monthly interest = opening running balance * (annual rate / 12);
+      //   new deposits start earning from the 1st of the following month (Para 60(2)(b))
+      // - Accrued FY interest is rounded & credited/compounded annually on March 31 (or at retirement)
+      if (totalMonths > 0 && (basic > 0 || existing > 0)) {
+        let fyOpening = balance;
+        let fyRunning = balance;
+        let fyEmp = 0;
+        let fyEmprEpf = 0;
+        let fyEps = 0;
+        let fyInt = 0;
+        let fyIdx = 0;
+
+        for (let m = 1; m <= totalMonths; m++) {
+          // Use day 1 to avoid JS month-end overflow (e.g. Jan 31 + 1 mo skipping Feb)
+          const stepStartDt = new Date(today.getFullYear(), today.getMonth() + m, 1);
+          const stepEndDt = new Date(today.getFullYear(), today.getMonth() + m + 1, 0);
+          const stepY = stepStartDt.getFullYear();
+          const stepM = stepStartDt.getMonth(); // 0=Jan .. 2=Mar, 3=Apr .. 11=Dec
+          const under58 = stepStartDt <= epsCutoffDt;
+
+          // Annual salary hike applies each completed 12-month cycle
+          const hikeYears = Math.floor((m - 1) / 12);
+          const monthlyBasic = basic * Math.pow(1 + hike / 100, hikeYears);
+          const monthlyEmp = Math.round(monthlyBasic * (empPct / 100));
+          const monthlyEmprTotal = Math.round(monthlyBasic * (emprTotalPct / 100));
+
+          let mEps = 0;
+          if (under58 && emprTotalPct > 0 && basic > 0) {
+            const cappedWage = epsCap > 0 ? Math.min(monthlyBasic, epsCap) : monthlyBasic;
+            mEps = Math.min(monthlyEmprTotal, Math.round(cappedWage * 0.0833));
+            epsContribMonths += 1;
+            epsWageHistory.push(cappedWage);
+          }
+          const mEmprEpf = Math.max(0, monthlyEmprTotal - mEps);
+
+          // Para 60(2)(b): Accrue interest on opening running balance before adding current month's deposit
+          fyInt += fyRunning * monthlyRate;
+          fyRunning += monthlyEmp + mEmprEpf;
+          fyEmp += monthlyEmp;
+          fyEmprEpf += mEmprEpf;
+          fyEps += mEps;
+
+          const isFyEnd = (stepM === 2); // March 31
+          const isLastMonth = (m === totalMonths);
+
+          if (isFyEnd || isLastMonth) {
+            const creditedInt = Math.round(fyInt);
+            balance = fyRunning + creditedInt;
+            totalEmp += fyEmp;
+            totalEmprEpf += fyEmprEpf;
+            futureEps += fyEps;
+            totalInt += creditedInt;
+
+            fyIdx += 1;
+            const fyStartYear = stepM >= 3 ? stepY : (stepY - 1);
+            const fyLabel = `${String(fyStartYear).slice(-2)}-${String(fyStartYear + 1).slice(-2)}`;
+            const ageAtStep = computeYmdDiff(dobDt, stepEndDt).years;
+
+            rowsHtml.push(
+              `<tr>` +
+                `<td>${fyIdx}</td>` +
+                `<td>${fyLabel}</td>` +
+                `<td>${Math.min(retAge, Math.max(0, ageAtStep))}</td>` +
+                `<td>${fmtINR(Math.round(fyOpening))}</td>` +
+                `<td>${fmtINR(Math.round(fyEmp))}</td>` +
+                `<td>${fmtINR(Math.round(fyEmprEpf))}</td>` +
+                `<td>${fmtINR(Math.round(fyEps))}</td>` +
+                `<td>${fmtINR(creditedInt)}</td>` +
+                `<td class="emi-col-total">${fmtINR(Math.round(balance))}</td>` +
+              `</tr>`
+            );
+
+            fyOpening = balance;
+            fyRunning = balance;
+            fyEmp = 0;
+            fyEmprEpf = 0;
+            fyEps = 0;
+            fyInt = 0;
+          }
+        }
+      }
+
+      const totalEpsFund = existingEps + futureEps;
+
+      // Compute EPS Pension (EPS 95 / EPS 2026 Formula)
+      const remY = Math.floor(totalMonths / 12);
+      const remM = totalMonths % 12;
+      const tenureStr = totalMonths <= 0 ? "Retired" : (remM > 0 ? `${remY}y ${remM}m` : `${remY} yrs`);
+
+      // Current monthly statutory split (rounded to nearest rupee per EPFO ECR)
+      const curUnder58 = today < epsCutoffDt && totalMonths > 0;
+      const curCappedWage = epsCap > 0 ? Math.min(basic, epsCap) : basic;
+      const curEmpMo = Math.round(basic * (empPct / 100));
+      const curEmprTotalMo = Math.round(basic * (emprTotalPct / 100));
+      const curMonthlyEps = (curUnder58 && basic > 0)
+        ? Math.min(curEmprTotalMo, Math.round(curCappedWage * 0.0833))
+        : 0;
+      const curMonthlyEmprEpf = Math.max(0, curEmprTotalMo - curMonthlyEps);
+      const curEpsEffPct = basic > 0 ? (curMonthlyEps / basic) * 100 : 0;
+      const curEmprEpfEffPct = basic > 0 ? (curMonthlyEmprEpf / basic) * 100 : 0;
+
+      const empMoEl = document.getElementById("pfEmpMoAmt");
+      if (empMoEl) empMoEl.textContent = `${fmtINR(curEmpMo)}/mo`;
+      const emprEpfPctEl = document.getElementById("pfEmprEpfAutoPct");
+      if (emprEpfPctEl) emprEpfPctEl.textContent = `${curEmprEpfEffPct.toFixed(2)}%`;
+      const emprEpfMoEl = document.getElementById("pfEmprEpfMoAmt");
+      if (emprEpfMoEl) emprEpfMoEl.textContent = `${fmtINR(curMonthlyEmprEpf)}/mo`;
+      const emprEpsPctEl = document.getElementById("pfEmprEpsAutoPct");
+      if (emprEpsPctEl) emprEpsPctEl.textContent = `${curEpsEffPct.toFixed(2)}%`;
+      const emprEpsMoEl = document.getElementById("pfEmprEpsMoAmt");
+      if (emprEpsMoEl) emprEpsMoEl.textContent = `${fmtINR(curMonthlyEps)}/mo`;
+
+      // Average of last 60 months of capped pensionable wages
+      const last60 = epsWageHistory.slice(-60);
+      const pensionableSalary = last60.length
+        ? last60.reduce((a, b) => a + b, 0) / last60.length
+        : curCappedWage;
+
+      // Total pensionable service in years (6+ months rounds up to full year)
+      const rawServiceYears = priorService + (epsContribMonths / 12);
+      const roundedServiceYears = Math.floor(rawServiceYears + 0.5);
+      const eligibleForPension = roundedServiceYears >= 10 && pensionableSalary > 0;
+      const getsBonus = roundedServiceYears >= 20 && retAge >= 58;
+      const effectiveService = Math.min(35, roundedServiceYears + (getsBonus ? 2 : 0));
+
+      let monthlyPension = 0;
+      let pensionNote = "From age 58";
+      if (eligibleForPension) {
+        let basePension = (pensionableSalary * effectiveService) / 70;
+        if (retAge >= 50 && retAge < 58) {
+          const yrsEarly = 58 - retAge;
+          basePension = basePension * (1 - 0.04 * yrsEarly);
+          pensionNote = `Early (${retAge}y · -${yrsEarly * 4}%)`;
+        } else if (retAge > 58) {
+          const yrsDef = Math.min(2, retAge - 58);
+          basePension = basePension * (1 + 0.04 * yrsDef);
+          pensionNote = `Deferred (${Math.min(60, retAge)}y · +${yrsDef * 4}%)`;
+        } else if (retAge < 50) {
+          pensionNote = "Payable from age 58 (full)";
+        }
+        monthlyPension = Math.max(1000, Math.round(basePension));
+      }
+
+      // Render EPF Summary
+      corpusEl.textContent = fmtINR(Math.round(balance));
+      if (tagEl) tagEl.textContent = tenureStr;
+      if (empShortEl) empShortEl.textContent = fmtInrCompact(totalEmp);
+      if (emprShortEl) emprShortEl.textContent = fmtInrCompact(totalEmprEpf);
+      if (intShortEl) intShortEl.textContent = fmtInrCompact(totalInt);
+
+      // Render EPS Summary
+      if (epsStatusPill) {
+        if (eligibleForPension) {
+          epsStatusPill.textContent = getsBonus ? "Eligible · +2 Yr Bonus" : "Eligible";
+          epsStatusPill.className = "zakat-status-pill due";
+        } else {
+          epsStatusPill.textContent = "< 10 Yrs · Form 10C";
+          epsStatusPill.className = "zakat-status-pill exempt";
+        }
+      }
+      if (epsPensionEl) {
+        epsPensionEl.textContent = eligibleForPension ? `${fmtINR(monthlyPension)} / mo` : "Lump-Sum Only";
+      }
+      if (epsPensionSubEl) {
+        epsPensionSubEl.textContent = eligibleForPension ? pensionNote : "Need ≥10 yrs for monthly pension";
+      }
+      if (epsFundEl) epsFundEl.textContent = fmtINR(Math.round(totalEpsFund));
+      if (epsContribSubEl) {
+        epsContribSubEl.textContent = existingEps > 0
+          ? `Incl. ${fmtInrCompact(existingEps)} prev · ${fmtINR(curMonthlyEps)}/mo`
+          : `${fmtINR(curMonthlyEps)} / mo now`;
+      }
+      if (epsSalaryBaseEl) epsSalaryBaseEl.textContent = fmtINR(Math.round(pensionableSalary));
+      if (epsServiceValEl) epsServiceValEl.textContent = `${effectiveService} yrs`;
+      if (epsBonusSubEl) {
+        epsBonusSubEl.textContent = getsBonus
+          ? `${roundedServiceYears} yrs + 2 bonus`
+          : (eligibleForPension ? `${roundedServiceYears} yrs eligible` : `${roundedServiceYears} yrs (<10 yrs min)`);
+      }
+
+      renderPfPieChart(existing, totalEmp, totalEmprEpf, totalInt);
+
+      if (tbody) tbody.innerHTML = rowsHtml.join("");
+      if (tfoot) {
+        tfoot.innerHTML = rowsHtml.length
+          ? `<tr>` +
+              `<td colspan="3">Total</td>` +
+              `<td>${fmtINR(Math.round(existing))}</td>` +
+              `<td>${fmtINR(Math.round(totalEmp))}</td>` +
+              `<td>${fmtINR(Math.round(totalEmprEpf))}</td>` +
+              `<td>${fmtINR(Math.round(futureEps))}</td>` +
+              `<td>${fmtINR(Math.round(totalInt))}</td>` +
+              `<td>${fmtINR(Math.round(balance))}</td>` +
+            `</tr>`
+          : "";
+      }
+    }
+
+    /* =====================================================================
+       INFLATION CALCULATOR (FUTURE COST & PURCHASING POWER)
+       ===================================================================== */
+    let inflationMode = "future";
+    let infScheduleOpen = false;
+
+    function setInflationMode(mode) {
+      inflationMode = mode === "power" ? "power" : "future";
+      const btnF = document.getElementById("infModeFuture");
+      const btnP = document.getElementById("infModePower");
+      if (btnF) btnF.classList.toggle("active", inflationMode === "future");
+      if (btnP) btnP.classList.toggle("active", inflationMode === "power");
+      renderInflationCalculator();
+    }
+
+    function toggleInflationSchedule() {
+      infScheduleOpen = !infScheduleOpen;
+      const drawer = document.getElementById("infScheduleDrawer");
+      const trig = document.getElementById("infResultTrigger");
+      const tag = document.getElementById("infScheduleToggleTag");
+      if (drawer) drawer.classList.toggle("open", infScheduleOpen);
+      if (trig) {
+        trig.classList.toggle("open", infScheduleOpen);
+        trig.setAttribute("aria-expanded", String(infScheduleOpen));
+      }
+      if (tag) tag.textContent = infScheduleOpen ? "Details ▴" : "Details ▾";
+      if (infScheduleOpen) renderInflationCalculator();
+    }
+
+    function renderInflationPieChart(slice1Lbl, slice1Val, slice1Color, slice2Lbl, slice2Val, slice2Color, centerTop, centerVal, totalLbl, totalVal) {
+      const svg = document.getElementById("infPieSvg");
+      const legend = document.getElementById("infPieLegend");
+      if (!svg || !legend) return;
+
+      const total = Math.max(0, slice1Val) + Math.max(0, slice2Val);
+      const r = 42, cx = 60, cy = 60, circ = 2 * Math.PI * r;
+
+      if (total <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--tile-border)" stroke-width="18"></circle>`;
+        legend.innerHTML = `<div class="emi-leg-row"><span class="emi-leg-left">Enter valid details</span></div>`;
+        return;
+      }
+
+      const len1 = (slice1Val / total) * circ;
+      const len2 = (slice2Val / total) * circ;
+      const pct1 = ((slice1Val / total) * 100).toFixed(1);
+      const pct2 = ((slice2Val / total) * 100).toFixed(1);
+
+      svg.innerHTML =
+        `<g transform="rotate(-90 ${cx} ${cy})">` +
+          `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${slice1Color}" stroke-width="18" stroke-dasharray="${len1.toFixed(2)} ${(circ - len1).toFixed(2)}" stroke-dashoffset="0"></circle>` +
+          `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${slice2Color}" stroke-width="18" stroke-dasharray="${len2.toFixed(2)} ${(circ - len2).toFixed(2)}" stroke-dashoffset="${(-len1).toFixed(2)}"></circle>` +
+        `</g>` +
+        `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">${centerTop}</text>` +
+        `<text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="800">${centerVal}</text>`;
+
+      legend.innerHTML = `
+        <div class="emi-leg-row">
+          <span class="emi-leg-left"><span class="emi-leg-dot" style="background:${slice1Color};"></span>${slice1Lbl}</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(slice1Val))}<span class="emi-leg-pct">(${pct1}%)</span></span>
+        </div>
+        <div class="emi-leg-row">
+          <span class="emi-leg-left"><span class="emi-leg-dot" style="background:${slice2Color};"></span>${slice2Lbl}</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(slice2Val))}<span class="emi-leg-pct">(${pct2}%)</span></span>
+        </div>
+        <div class="emi-leg-row emi-leg-total">
+          <span class="emi-leg-left">${totalLbl}</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(totalVal))}</span>
+        </div>`;
+    }
+
+    function renderInflationCalculator() {
+      const btnF = document.getElementById("infModeFuture");
+      const btnP = document.getElementById("infModePower");
+      if (btnF) btnF.classList.toggle("active", inflationMode === "future");
+      if (btnP) btnP.classList.toggle("active", inflationMode === "power");
+
+      const amt = Math.max(0, parseFloat(document.getElementById("infAmount")?.value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById("infRate")?.value) || 0);
+      const years = Math.max(1, Math.min(60, parseInt(document.getElementById("infYears")?.value, 10) || 1));
+
+      const amtLbl = document.getElementById("infAmountLabel");
+      const priLbl = document.getElementById("infPrimaryLabel");
+      const priVal = document.getElementById("infPrimaryVal");
+      const tagEl = document.getElementById("infTenureTag");
+      const baseShort = document.getElementById("infBaseShort");
+      const baseLbl = document.getElementById("infBaseLbl");
+      const impShort = document.getElementById("infImpactShort");
+      const impLbl = document.getElementById("infImpactLbl");
+      const facShort = document.getElementById("infFactorShort");
+      const facLbl = document.getElementById("infFactorLbl");
+      const colMain = document.getElementById("infColMain");
+      const colImp = document.getElementById("infColImpact");
+      const tbody = document.getElementById("infScheduleBody");
+      if (!priVal) return;
+
+      const isFuture = inflationMode === "future";
+      const factor = Math.pow(1 + rate / 100, years);
+      const startCalYr = new Date().getFullYear();
+
+      if (amtLbl) amtLbl.textContent = isFuture ? "Present Cost (₹)" : "Future Amount (₹)";
+      if (priLbl) priLbl.textContent = isFuture ? "Future Cost" : "Purchasing Power Today";
+      if (baseLbl) baseLbl.textContent = isFuture ? "Present Cost" : "Future Amount";
+      if (impLbl) impLbl.textContent = isFuture ? "Cost Rise" : "Value Eroded";
+      if (facLbl) facLbl.textContent = isFuture ? "Multiplier" : "Retained %";
+      if (colMain) colMain.textContent = isFuture ? "Future Cost" : "Worth Today";
+      if (colImp) colImp.textContent = isFuture ? "Cost Rise" : "Value Eroded";
+      if (tagEl) tagEl.textContent = `${years} ${years === 1 ? "yr" : "yrs"}`;
+
+      if (isFuture) {
+        const futureCost = amt * factor;
+        const costRise = Math.max(0, futureCost - amt);
+        priVal.textContent = fmtINR(Math.round(futureCost));
+        if (baseShort) baseShort.textContent = fmtInrCompact(amt);
+        if (impShort) impShort.textContent = `+${fmtInrCompact(costRise)}`;
+        if (facShort) facShort.textContent = `${factor.toFixed(2)}×`;
+        renderInflationPieChart(
+          "Present Cost", amt, "#3b82f6",
+          "Inflation Rise", costRise, "#f59e0b",
+          "FUTURE COST", fmtInrCompact(futureCost),
+          "Total Future Cost", futureCost
+        );
+      } else {
+        const worthToday = factor > 0 ? (amt / factor) : amt;
+        const eroded = Math.max(0, amt - worthToday);
+        const retainedPct = amt > 0 ? (worthToday / amt) * 100 : 100;
+        priVal.textContent = fmtINR(Math.round(worthToday));
+        if (baseShort) baseShort.textContent = fmtInrCompact(amt);
+        if (impShort) impShort.textContent = `-${fmtInrCompact(eroded)}`;
+        if (facShort) facShort.textContent = `${retainedPct.toFixed(1)}%`;
+        renderInflationPieChart(
+          "Worth Today", worthToday, "#22c55e",
+          "Value Eroded", eroded, "#ef4444",
+          "WORTH TODAY", fmtInrCompact(worthToday),
+          "Future Nominal", amt
+        );
+      }
+
+      if (tbody) {
+        const rows = [];
+        for (let y = 1; y <= years; y++) {
+          const f = Math.pow(1 + rate / 100, y);
+          const calYr = startCalYr + y;
+          if (isFuture) {
+            const val = amt * f;
+            const rise = val - amt;
+            const cumPct = (f - 1) * 100;
+            rows.push(
+              `<tr>` +
+                `<td>${y}</td>` +
+                `<td>${calYr}</td>` +
+                `<td class="emi-col-total">${fmtINR(Math.round(val))}</td>` +
+                `<td>+${fmtINR(Math.round(rise))}</td>` +
+                `<td>+${cumPct.toFixed(1)}%</td>` +
+              `</tr>`
+            );
+          } else {
+            const val = amt / f;
+            const loss = amt - val;
+            const lossPct = (1 - 1 / f) * 100;
+            rows.push(
+              `<tr>` +
+                `<td>${y}</td>` +
+                `<td>${calYr}</td>` +
+                `<td class="emi-col-total">${fmtINR(Math.round(val))}</td>` +
+                `<td>-${fmtINR(Math.round(loss))}</td>` +
+                `<td>-${lossPct.toFixed(1)}%</td>` +
+              `</tr>`
+            );
+          }
+        }
+        tbody.innerHTML = rows.join("");
+      }
+    }
+
+    /* =====================================================================
+       SIP & LUMPSUM CALCULATOR (WITH STEP-UP & OPTIONAL INFLATION ADJUST)
+       ===================================================================== */
+    let sipCalcMode = "sip";
+    let sipScheduleOpen = false;
+
+    function setSipMode(mode) {
+      sipCalcMode = mode === "lumpsum" ? "lumpsum" : "sip";
+      const btnS = document.getElementById("sipModeSip");
+      const btnL = document.getElementById("sipModeLump");
+      if (btnS) btnS.classList.toggle("active", sipCalcMode === "sip");
+      if (btnL) btnL.classList.toggle("active", sipCalcMode === "lumpsum");
+      renderSipCalculator();
+    }
+
+    function toggleSipSchedule() {
+      sipScheduleOpen = !sipScheduleOpen;
+      const drawer = document.getElementById("sipScheduleDrawer");
+      const trig = document.getElementById("sipResultTrigger");
+      const tag = document.getElementById("sipScheduleToggleTag");
+      if (drawer) drawer.classList.toggle("open", sipScheduleOpen);
+      if (trig) {
+        trig.classList.toggle("open", sipScheduleOpen);
+        trig.setAttribute("aria-expanded", String(sipScheduleOpen));
+      }
+      if (tag) tag.textContent = sipScheduleOpen ? "Details ▴" : "Details ▾";
+      if (sipScheduleOpen) renderSipCalculator();
+    }
+
+    function renderSipPieChart(invested, returns, total, realVal, infRate) {
+      const svg = document.getElementById("sipPieSvg");
+      const legend = document.getElementById("sipPieLegend");
+      if (!svg || !legend) return;
+
+      const r = 42, cx = 60, cy = 60, circ = 2 * Math.PI * r;
+      if (total <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--tile-border)" stroke-width="18"></circle>`;
+        legend.innerHTML = `<div class="emi-leg-row"><span class="emi-leg-left">Enter valid SIP details</span></div>`;
+        return;
+      }
+
+      const invSafe = Math.max(0, invested);
+      const retSafe = Math.max(0, returns);
+      const denom = invSafe + retSafe || 1;
+      const len1 = (invSafe / denom) * circ;
+      const len2 = (retSafe / denom) * circ;
+      const pct1 = ((invSafe / denom) * 100).toFixed(1);
+      const pct2 = ((retSafe / denom) * 100).toFixed(1);
+
+      svg.innerHTML =
+        `<g transform="rotate(-90 ${cx} ${cy})">` +
+          `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="${len1.toFixed(2)} ${(circ - len1).toFixed(2)}" stroke-dashoffset="0"></circle>` +
+          `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22c55e" stroke-width="18" stroke-dasharray="${len2.toFixed(2)} ${(circ - len2).toFixed(2)}" stroke-dashoffset="${(-len1).toFixed(2)}"></circle>` +
+        `</g>` +
+        `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">CORPUS</text>` +
+        `<text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="800">${fmtInrCompact(total)}</text>`;
+
+      const realRow = infRate > 0
+        ? `<div class="emi-leg-row"><span class="emi-leg-left"><span class="emi-leg-dot" style="background:#f59e0b;"></span>Today's Value (${infRate}%)</span><span class="emi-leg-val">${fmtINR(Math.round(realVal))}</span></div>`
+        : "";
+
+      legend.innerHTML = `
+        <div class="emi-leg-row">
+          <span class="emi-leg-left"><span class="emi-leg-dot" style="background:#3b82f6;"></span>Total Invested</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(invSafe))}<span class="emi-leg-pct">(${pct1}%)</span></span>
+        </div>
+        <div class="emi-leg-row">
+          <span class="emi-leg-left"><span class="emi-leg-dot" style="background:#22c55e;"></span>Est. Returns</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(retSafe))}<span class="emi-leg-pct">(${pct2}%)</span></span>
+        </div>
+        ${realRow}
+        <div class="emi-leg-row emi-leg-total">
+          <span class="emi-leg-left">Expected Corpus</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(total))}</span>
+        </div>`;
+    }
+
+    function renderSipCalculator() {
+      const btnS = document.getElementById("sipModeSip");
+      const btnL = document.getElementById("sipModeLump");
+      if (btnS) btnS.classList.toggle("active", sipCalcMode === "sip");
+      if (btnL) btnL.classList.toggle("active", sipCalcMode === "lumpsum");
+
+      const isSip = sipCalcMode === "sip";
+      const amtLbl = document.getElementById("sipAmountLabel");
+      const stepBox = document.getElementById("sipStepUpBox");
+      const stepInp = document.getElementById("sipStepUp");
+      if (amtLbl) amtLbl.textContent = isSip ? "Monthly SIP (₹)" : "Lumpsum (₹)";
+      if (stepBox) stepBox.style.opacity = isSip ? "1" : "0.45";
+      if (stepInp) stepInp.disabled = !isSip;
+
+      const amount = Math.max(0, parseFloat(document.getElementById("sipAmount")?.value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById("sipRate")?.value) || 0);
+      const years = Math.max(1, Math.min(50, parseInt(document.getElementById("sipYears")?.value, 10) || 1));
+      const stepUp = isSip ? Math.max(0, parseFloat(stepInp?.value) || 0) : 0;
+      const infRate = Math.max(0, parseFloat(document.getElementById("sipInflation")?.value) || 0);
+
+      const totalEl = document.getElementById("sipTotalVal");
+      const tagEl = document.getElementById("sipTenureTag");
+      const invShort = document.getElementById("sipInvestedShort");
+      const retShort = document.getElementById("sipReturnsShort");
+      const thirdShort = document.getElementById("sipThirdShort");
+      const thirdLbl = document.getElementById("sipThirdLbl");
+      const tbody = document.getElementById("sipScheduleBody");
+      const tfoot = document.getElementById("sipScheduleFoot");
+      if (!totalEl) return;
+
+      const startCalYr = new Date().getFullYear();
+      const monthlyRate = (rate / 100) / 12;
+      let totalInvested = 0;
+      let balance = 0;
+      const rows = [];
+
+      if (isSip) {
+        for (let y = 1; y <= years; y++) {
+          const monthlySip = amount * Math.pow(1 + stepUp / 100, y - 1);
+          let yrInv = 0;
+          for (let m = 1; m <= 12; m++) {
+            balance = (balance + monthlySip) * (1 + monthlyRate);
+            yrInv += monthlySip;
+          }
+          totalInvested += yrInv;
+          const estRet = Math.max(0, balance - totalInvested);
+          rows.push(
+            `<tr>` +
+              `<td>${y}</td>` +
+              `<td>${startCalYr + y}</td>` +
+              `<td>${fmtINR(Math.round(yrInv))}</td>` +
+              `<td>${fmtINR(Math.round(totalInvested))}</td>` +
+              `<td>${fmtINR(Math.round(estRet))}</td>` +
+              `<td class="emi-col-total">${fmtINR(Math.round(balance))}</td>` +
+            `</tr>`
+          );
+        }
+      } else {
+        totalInvested = amount;
+        balance = amount;
+        for (let y = 1; y <= years; y++) {
+          balance = balance * (1 + rate / 100);
+          const yrInv = y === 1 ? amount : 0;
+          const estRet = Math.max(0, balance - totalInvested);
+          rows.push(
+            `<tr>` +
+              `<td>${y}</td>` +
+              `<td>${startCalYr + y}</td>` +
+              `<td>${fmtINR(Math.round(yrInv))}</td>` +
+              `<td>${fmtINR(Math.round(totalInvested))}</td>` +
+              `<td>${fmtINR(Math.round(estRet))}</td>` +
+              `<td class="emi-col-total">${fmtINR(Math.round(balance))}</td>` +
+            `</tr>`
+          );
+        }
+      }
+
+      const estReturns = Math.max(0, balance - totalInvested);
+      const realValue = infRate > 0 ? balance / Math.pow(1 + infRate / 100, years) : balance;
+      const absReturnPct = totalInvested > 0 ? (estReturns / totalInvested) * 100 : 0;
+
+      totalEl.textContent = fmtINR(Math.round(balance));
+      if (tagEl) tagEl.textContent = `${years} ${years === 1 ? "yr" : "yrs"}`;
+      if (invShort) invShort.textContent = fmtInrCompact(totalInvested);
+      if (retShort) retShort.textContent = fmtInrCompact(estReturns);
+      if (infRate > 0) {
+        if (thirdShort) thirdShort.textContent = fmtInrCompact(realValue);
+        if (thirdLbl) thirdLbl.textContent = "Today's Value";
+      } else {
+        if (thirdShort) thirdShort.textContent = `+${absReturnPct.toFixed(0)}%`;
+        if (thirdLbl) thirdLbl.textContent = "Abs. Return";
+      }
+
+      renderSipPieChart(totalInvested, estReturns, balance, realValue, infRate);
+
+      if (tbody) tbody.innerHTML = rows.join("");
+      if (tfoot) {
+        tfoot.innerHTML = rows.length
+          ? `<tr>` +
+              `<td colspan="2">Total</td>` +
+              `<td>${fmtINR(Math.round(totalInvested))}</td>` +
+              `<td>${fmtINR(Math.round(totalInvested))}</td>` +
+              `<td>${fmtINR(Math.round(estReturns))}</td>` +
+              `<td>${fmtINR(Math.round(balance))}</td>` +
+            `</tr>`
+          : "";
+      }
+    }
+
+    /* =====================================================================
        TOOLS PAGE TOP SLIDER (EDITABLE HEADINGS + REARRANGE TOOLS ACROSS HEADINGS)
        ===================================================================== */
     const TOOLS_SLIDER_KEY = "pt_v64_tools_slider";
@@ -15173,6 +16491,9 @@
       { slabId: "sq-stopwatch", toolKey: "stopwatch", name: "Stopwatch",       defaultHeading: "general" },
       { slabId: "sq-emi",     toolKey: "emi",     name: "EMI Calculator",   defaultHeading: "finance" },
       { slabId: "sq-zakat",   toolKey: "zakat",   name: "Zakat Calculator", defaultHeading: "finance" },
+      { slabId: "sq-pf",      toolKey: "pf",      name: "PF Calculator",    defaultHeading: "finance" },
+      { slabId: "sq-inflation", toolKey: "inflation", name: "Inflation",        defaultHeading: "finance" },
+      { slabId: "sq-sip",       toolKey: "sip",       name: "SIP Calculator",   defaultHeading: "finance" },
       { slabId: "sq-age",     toolKey: "age",     name: "Age Calculator",   defaultHeading: "datetime" },
       { slabId: "sq-days",      toolKey: "days",      name: "Days Calculator",  defaultHeading: "datetime" },
       { slabId: "sq-dayfinder", toolKey: "dayfinder", name: "Day Finder",       defaultHeading: "datetime" },
