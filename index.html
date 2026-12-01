@@ -5773,42 +5773,60 @@
       font-size: 14.5px;
     }
 
-    /* Sleek Compact Sub-Slabs for Inflation & SIP Calculators */
+    /* Sleek Compact Sub-Slabs for Inflation, SIP & NPS Calculators */
     #inflationCalculatorSlab .util-body,
-    #sipCalculatorSlab .util-body {
+    #sipCalculatorSlab .util-body,
+    #npsCalculatorSlab .util-body {
       padding: 10px 13px 12px;
       gap: 7px;
     }
     #inflationCalculatorSlab .emi-inputs-grid,
-    #sipCalculatorSlab .emi-inputs-grid {
+    #sipCalculatorSlab .emi-inputs-grid,
+    #npsCalculatorSlab .emi-inputs-grid {
       gap: 7px;
     }
     #inflationCalculatorSlab .fx-sub-box,
-    #sipCalculatorSlab .fx-sub-box {
+    #sipCalculatorSlab .fx-sub-box,
+    #npsCalculatorSlab .fx-sub-box {
       padding: 4px 10px;
       min-height: 32px;
     }
     #inflationCalculatorSlab .fx-amt-input,
-    #sipCalculatorSlab .fx-amt-input {
+    #sipCalculatorSlab .fx-amt-input,
+    #npsCalculatorSlab .fx-amt-input {
       height: 22px;
       font-size: 13.5px;
     }
     #inflationCalculatorSlab .emi-result-trigger,
-    #sipCalculatorSlab .emi-result-trigger {
+    #sipCalculatorSlab .emi-result-trigger,
+    #npsCalculatorSlab .emi-result-trigger {
       padding: 7px 11px;
     }
     #inflationCalculatorSlab .hc-grid-3,
-    #sipCalculatorSlab .hc-grid-3 {
+    #sipCalculatorSlab .hc-grid-3,
+    #npsCalculatorSlab .hc-grid-3 {
       gap: 6px;
     }
     #inflationCalculatorSlab .hc-grid-3 .dt-mini-slab,
-    #sipCalculatorSlab .hc-grid-3 .dt-mini-slab {
+    #sipCalculatorSlab .hc-grid-3 .dt-mini-slab,
+    #npsCalculatorSlab .hc-grid-3 .dt-mini-slab {
       padding: 5px 5px;
       gap: 1px;
     }
     #inflationCalculatorSlab .hc-grid-3 .dt-mini-val,
-    #sipCalculatorSlab .hc-grid-3 .dt-mini-val {
+    #sipCalculatorSlab .hc-grid-3 .dt-mini-val,
+    #npsCalculatorSlab .hc-grid-3 .dt-mini-val {
       font-size: 14px;
+    }
+    #npsCalculatorSlab .zakat-compact-grid {
+      gap: 6px;
+    }
+    #npsCalculatorSlab .zakat-kpi-box {
+      padding: 6px 9px;
+      gap: 2px;
+    }
+    #npsCalculatorSlab .zakat-kpi-val {
+      font-size: 14.5px;
     }
 
     /* Flash Animations */
@@ -6517,6 +6535,13 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
           </span>
           <span class="util-tile-label">SIP Calculator</span>
+        </div>
+
+        <div role="button" tabindex="0" class="util-square-tile" id="sqTile-nps" data-slab-id="sq-nps" onclick="toggleUtilSlab('nps')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUtilSlab('nps');}">
+          <span class="util-tile-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          <span class="util-tile-label">NPS Calculator</span>
         </div>
 
         <div role="button" tabindex="0" class="util-square-tile" id="sqTile-age" data-slab-id="sq-age" onclick="toggleUtilSlab('age')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleUtilSlab('age');}">
@@ -7615,6 +7640,141 @@
                   <tfoot id="sipScheduleFoot"></tfoot>
                 </table>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FULL SLAB: NPS CALCULATOR (PFRDA 2026 RULES) -->
+        <section class="tile util-slab" id="npsCalculatorSlab">
+          <div class="tool-slab-head">
+            <span class="tool-slab-title"><span class="util-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>NPS Calculator</span>
+            <div style="display:inline-flex; align-items:center; gap:6px;">
+              <div class="calc-mode-seg" role="tablist" aria-label="NPS Subscriber Type">
+                <button type="button" class="calc-mode-btn active" id="npsSectorNonGovt" onclick="setNpsSector('nongovt')">Non-Govt</button>
+                <button type="button" class="calc-mode-btn" id="npsSectorGovt" onclick="setNpsSector('govt')">Govt</button>
+              </div>
+              <button type="button" class="util-close-btn" onclick="closeUtilSlab()" title="Close">✕</button>
+            </div>
+          </div>
+
+          <div class="util-body">
+            <!-- Row 1: Current Age & Exit Age (up to 85 under PFRDA 2026) -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label">Current Age</span>
+                <input type="number" class="fx-amt-input tabular" id="npsCurAge" value="30" min="18" max="84" step="1" oninput="renderNpsCalculator()" placeholder="30" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">Exit Age (≤85)</span>
+                <input type="number" class="fx-amt-input tabular" id="npsExitAge" value="60" min="19" max="85" step="1" oninput="renderNpsCalculator()" placeholder="60" />
+              </div>
+            </div>
+
+            <!-- Row 2: Monthly Contribution & Existing NPS Corpus -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label">Monthly (₹)</span>
+                <input type="number" class="fx-amt-input tabular" id="npsMonthly" value="10000" min="0" step="any" oninput="renderNpsCalculator()" placeholder="10000" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">Existing (₹)</span>
+                <input type="number" class="fx-amt-input tabular" id="npsExisting" value="0" min="0" step="any" oninput="renderNpsCalculator()" placeholder="0" />
+              </div>
+            </div>
+
+            <!-- Row 3: Expected Return & Annual Step-Up -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label">Return (% p.a.)</span>
+                <input type="number" class="fx-amt-input tabular" id="npsReturnRate" value="10" min="0" max="30" step="0.1" oninput="renderNpsCalculator()" placeholder="10" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">Step-Up (% / yr)</span>
+                <input type="number" class="fx-amt-input tabular" id="npsStepUp" value="0" min="0" max="50" step="1" oninput="renderNpsCalculator()" placeholder="0" />
+              </div>
+            </div>
+
+            <!-- Row 4: Annuity Share % & Annuity Rate % -->
+            <div class="emi-inputs-grid">
+              <div class="fx-sub-box">
+                <span class="sub-label" id="npsAnnuityPctLbl">Annuity (≥20%)</span>
+                <input type="number" class="fx-amt-input tabular" id="npsAnnuityPct" value="20" min="0" max="100" step="1" oninput="renderNpsCalculator()" placeholder="20" />
+              </div>
+              <div class="fx-sub-box">
+                <span class="sub-label">Annuity Rate (%)</span>
+                <input type="number" class="fx-amt-input tabular" id="npsAnnuityRate" value="6.5" min="1" max="20" step="0.1" oninput="renderNpsCalculator()" placeholder="6.5" />
+              </div>
+            </div>
+
+            <!-- Primary Result Trigger: Total NPS Corpus -->
+            <button type="button" class="emi-result-trigger" id="npsResultTrigger" onclick="toggleNpsSchedule()" aria-expanded="false" title="Click to show or hide NPS chart &amp; yearly schedule">
+              <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                <span class="sub-label">Total NPS Corpus</span>
+                <span class="result-price" id="npsTotalCorpusVal">₹0</span>
+              </div>
+              <div class="emi-result-right">
+                <span class="emi-chevron" id="npsScheduleToggleTag">Details ▾</span>
+                <span class="uc-result-unit" id="npsTenureTag">30 yrs</span>
+              </div>
+            </button>
+
+            <!-- Compact 3-Column Strip -->
+            <div class="hc-grid-3 tabular">
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="npsInvestedShort">₹0</span>
+                <span class="dt-mini-lbl">Invested</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val" id="npsGainsShort">₹0</span>
+                <span class="dt-mini-lbl">Est. Gains</span>
+              </div>
+              <div class="dt-mini-slab">
+                <span class="dt-mini-val accent" id="npsPensionShort">₹0/mo</span>
+                <span class="dt-mini-lbl">Monthly Pension</span>
+              </div>
+            </div>
+
+            <!-- Withdrawal Split Cards (Lump Sum vs Annuity) -->
+            <div class="zakat-compact-grid tabular">
+              <div class="zakat-kpi-box">
+                <span class="sub-label" id="npsLumpLbl">Lump Sum (80%)</span>
+                <span class="zakat-kpi-val" id="npsLumpVal">₹0</span>
+                <span class="hc-kpi-sub" id="npsLumpSub">60% tax-free u/s 10(12A)</span>
+              </div>
+              <div class="zakat-kpi-box">
+                <span class="sub-label" id="npsAnnuityLbl">Annuity (20%)</span>
+                <span class="zakat-kpi-val accent" id="npsAnnuityVal">₹0</span>
+                <span class="hc-kpi-sub" id="npsAnnuitySub">@ 6.5% p.a.</span>
+              </div>
+            </div>
+
+            <!-- Collapsible Details Drawer: Donut Chart + Yearly NPS Schedule -->
+            <div class="emi-schedule-drawer" id="npsScheduleDrawer">
+              <div class="emi-pie-card tabular">
+                <div class="emi-pie-svg-wrap">
+                  <svg id="npsPieSvg" width="104" height="104" viewBox="0 0 120 120" aria-label="NPS Corpus Breakdown Pie Chart"></svg>
+                </div>
+                <div class="emi-pie-legend" id="npsPieLegend"></div>
+              </div>
+
+              <div class="emi-table-wrap">
+                <table class="emi-table tabular" aria-label="Yearly NPS Growth Schedule" style="min-width:480px;">
+                  <thead>
+                    <tr>
+                      <th>Yr</th>
+                      <th>Age</th>
+                      <th>Annual Inv.</th>
+                      <th>Total Inv.</th>
+                      <th>Est. Gains</th>
+                      <th>Closing Corpus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="npsScheduleBody"></tbody>
+                  <tfoot id="npsScheduleFoot"></tfoot>
+                </table>
+              </div>
+
+              <div class="zakat-rule-note">PFRDA 2026 rules: Non-Govt subscribers with corpus &gt;₹12L can withdraw up to 80% lump sum (min 20% annuity); Govt subscribers up to 60% (min 40% annuity). Corpus ≤₹8L allows 100% lump sum. Exit allowed up to age 85. Up to 60% lump sum is tax-free u/s 10(12A); annuity pension is taxable at slab rate.</div>
             </div>
           </div>
         </section>
@@ -10393,6 +10553,15 @@
         sipYears: document.getElementById("sipYears")?.value || "15",
         sipStepUp: document.getElementById("sipStepUp")?.value || "0",
         sipInflation: document.getElementById("sipInflation")?.value || "0",
+        npsSector: npsSectorMode,
+        npsCurAge: document.getElementById("npsCurAge")?.value || "30",
+        npsExitAge: document.getElementById("npsExitAge")?.value || "60",
+        npsMonthly: document.getElementById("npsMonthly")?.value || "10000",
+        npsExisting: document.getElementById("npsExisting")?.value || "0",
+        npsReturnRate: document.getElementById("npsReturnRate")?.value || "10",
+        npsStepUp: document.getElementById("npsStepUp")?.value || "0",
+        npsAnnuityPct: document.getElementById("npsAnnuityPct")?.value || "20",
+        npsAnnuityRate: document.getElementById("npsAnnuityRate")?.value || "6.5",
         ageDob: document.getElementById("ageDob")?.value || "",
         ageEndDate: document.getElementById("ageEndDate")?.value || "",
         daysStartDate: document.getElementById("daysStartDate")?.value || "",
@@ -10528,6 +10697,15 @@
       setVal("sipYears", data.sipYears);
       setVal("sipStepUp", data.sipStepUp);
       setVal("sipInflation", data.sipInflation);
+      if (data.npsSector === "nongovt" || data.npsSector === "govt") npsSectorMode = data.npsSector;
+      setVal("npsCurAge", data.npsCurAge);
+      setVal("npsExitAge", data.npsExitAge);
+      setVal("npsMonthly", data.npsMonthly);
+      setVal("npsExisting", data.npsExisting);
+      setVal("npsReturnRate", data.npsReturnRate);
+      setVal("npsStepUp", data.npsStepUp);
+      setVal("npsAnnuityPct", data.npsAnnuityPct);
+      setVal("npsAnnuityRate", data.npsAnnuityRate);
       if (data.ageDob) setVal("ageDob", data.ageDob);
       if (data.ageEndDate) setVal("ageEndDate", data.ageEndDate);
       if (data.daysStartDate) setVal("daysStartDate", data.daysStartDate);
@@ -12494,6 +12672,7 @@
       renderPfCalculator();
       renderInflationCalculator();
       renderSipCalculator();
+      renderNpsCalculator();
       renderZakatCalculator();
         return;
       }
@@ -12688,6 +12867,7 @@
         pf: "pfCalculatorSlab",
         inflation: "inflationCalculatorSlab",
         sip: "sipCalculatorSlab",
+        nps: "npsCalculatorSlab",
         age: "ageCalculatorSlab",
         days: "daysCalculatorSlab",
         dayfinder: "dayFinderSlab",
@@ -12714,6 +12894,7 @@
       if (toolKey === "pf") renderPfCalculator();
       if (toolKey === "inflation") renderInflationCalculator();
       if (toolKey === "sip") renderSipCalculator();
+      if (toolKey === "nps") renderNpsCalculator();
       if (toolKey === "age") renderAgeCalculator();
       if (toolKey === "days") renderDaysCalculator();
       if (toolKey === "dayfinder") renderDayFinder();
@@ -12726,11 +12907,11 @@
       activeUtilTool = null;
       const wrap = document.getElementById("utilExpandedWrap");
       if (wrap) wrap.classList.remove("open");
-      ["unitConverterSlab", "calculatorSlab", "compassSlab", "scannerSlab", "healthCalculatorSlab", "romanConverterSlab", "countdownSlab", "stopwatchSlab", "emiCalculatorSlab", "zakatCalculatorSlab", "pfCalculatorSlab", "inflationCalculatorSlab", "sipCalculatorSlab", "ageCalculatorSlab", "daysCalculatorSlab", "dayFinderSlab", "lunarCalendarSlab", "calendarSlab"].forEach(id => {
+      ["unitConverterSlab", "calculatorSlab", "compassSlab", "scannerSlab", "healthCalculatorSlab", "romanConverterSlab", "countdownSlab", "stopwatchSlab", "emiCalculatorSlab", "zakatCalculatorSlab", "pfCalculatorSlab", "inflationCalculatorSlab", "sipCalculatorSlab", "npsCalculatorSlab", "ageCalculatorSlab", "daysCalculatorSlab", "dayFinderSlab", "lunarCalendarSlab", "calendarSlab"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove("open");
       });
-      ["sqTile-uc", "sqTile-calc", "sqTile-compass", "sqTile-scanner", "sqTile-health", "sqTile-roman", "sqTile-countdown", "sqTile-stopwatch", "sqTile-emi", "sqTile-zakat", "sqTile-pf", "sqTile-inflation", "sqTile-sip", "sqTile-age", "sqTile-days", "sqTile-dayfinder", "sqTile-lunar", "sqTile-calendar"].forEach(id => {
+      ["sqTile-uc", "sqTile-calc", "sqTile-compass", "sqTile-scanner", "sqTile-health", "sqTile-roman", "sqTile-countdown", "sqTile-stopwatch", "sqTile-emi", "sqTile-zakat", "sqTile-pf", "sqTile-inflation", "sqTile-sip", "sqTile-nps", "sqTile-age", "sqTile-days", "sqTile-dayfinder", "sqTile-lunar", "sqTile-calendar"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove("active");
       });
@@ -16477,6 +16658,196 @@
     }
 
     /* =====================================================================
+       NPS CALCULATOR (PFRDA 2026 RULES: 80/20 NON-GOVT, 60/40 GOVT, EXIT ≤85)
+       ===================================================================== */
+    let npsSectorMode = "nongovt";
+    let npsScheduleOpen = false;
+
+    function setNpsSector(sector) {
+      npsSectorMode = sector === "govt" ? "govt" : "nongovt";
+      const minAnnuity = npsSectorMode === "govt" ? 40 : 20;
+      const annInp = document.getElementById("npsAnnuityPct");
+      if (annInp) {
+        const curVal = parseFloat(annInp.value);
+        if (isNaN(curVal) || curVal === 20 || curVal === 40 || curVal < minAnnuity) {
+          annInp.value = String(minAnnuity);
+        }
+      }
+      renderNpsCalculator();
+    }
+
+    function toggleNpsSchedule() {
+      npsScheduleOpen = !npsScheduleOpen;
+      const drawer = document.getElementById("npsScheduleDrawer");
+      const trig = document.getElementById("npsResultTrigger");
+      const tag = document.getElementById("npsScheduleToggleTag");
+      if (drawer) drawer.classList.toggle("open", npsScheduleOpen);
+      if (trig) {
+        trig.classList.toggle("open", npsScheduleOpen);
+        trig.setAttribute("aria-expanded", String(npsScheduleOpen));
+      }
+      if (tag) tag.textContent = npsScheduleOpen ? "Details ▴" : "Details ▾";
+      if (npsScheduleOpen) renderNpsCalculator();
+    }
+
+    function renderNpsPieChart(invested, gains, total) {
+      const svg = document.getElementById("npsPieSvg");
+      const legend = document.getElementById("npsPieLegend");
+      if (!svg || !legend) return;
+
+      const r = 42, cx = 60, cy = 60, circ = 2 * Math.PI * r;
+      if (total <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--tile-border)" stroke-width="18"></circle>`;
+        legend.innerHTML = `<div class="emi-leg-row"><span class="emi-leg-left">Enter valid NPS details</span></div>`;
+        return;
+      }
+
+      const invSafe = Math.max(0, invested);
+      const gainSafe = Math.max(0, gains);
+      const denom = invSafe + gainSafe || 1;
+      const len1 = (invSafe / denom) * circ;
+      const len2 = (gainSafe / denom) * circ;
+      const pct1 = ((invSafe / denom) * 100).toFixed(1);
+      const pct2 = ((gainSafe / denom) * 100).toFixed(1);
+
+      svg.innerHTML =
+        `<g transform="rotate(-90 ${cx} ${cy})">` +
+          `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="${len1.toFixed(2)} ${(circ - len1).toFixed(2)}" stroke-dashoffset="0"></circle>` +
+          `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22c55e" stroke-width="18" stroke-dasharray="${len2.toFixed(2)} ${(circ - len2).toFixed(2)}" stroke-dashoffset="${(-len1).toFixed(2)}"></circle>` +
+        `</g>` +
+        `<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">CORPUS</text>` +
+        `<text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="800">${fmtInrCompact(total)}</text>`;
+
+      legend.innerHTML = `
+        <div class="emi-leg-row">
+          <span class="emi-leg-left"><span class="emi-leg-dot" style="background:#3b82f6;"></span>Total Invested</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(invSafe))}<span class="emi-leg-pct">(${pct1}%)</span></span>
+        </div>
+        <div class="emi-leg-row">
+          <span class="emi-leg-left"><span class="emi-leg-dot" style="background:#22c55e;"></span>Est. Gains</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(gainSafe))}<span class="emi-leg-pct">(${pct2}%)</span></span>
+        </div>
+        <div class="emi-leg-row emi-leg-total">
+          <span class="emi-leg-left">Total NPS Corpus</span>
+          <span class="emi-leg-val">${fmtINR(Math.round(total))}</span>
+        </div>`;
+    }
+
+    function renderNpsCalculator() {
+      const btnNG = document.getElementById("npsSectorNonGovt");
+      const btnG = document.getElementById("npsSectorGovt");
+      if (btnNG) btnNG.classList.toggle("active", npsSectorMode === "nongovt");
+      if (btnG) btnG.classList.toggle("active", npsSectorMode === "govt");
+
+      const minMandatoryAnnuity = npsSectorMode === "govt" ? 40 : 20;
+      const annPctLbl = document.getElementById("npsAnnuityPctLbl");
+      if (annPctLbl) annPctLbl.textContent = `Annuity (≥${minMandatoryAnnuity}%)`;
+
+      const curAge = Math.max(18, Math.min(84, parseInt(document.getElementById("npsCurAge")?.value, 10) || 30));
+      const exitAge = Math.max(curAge, Math.min(85, parseInt(document.getElementById("npsExitAge")?.value, 10) || 60));
+      const monthly = Math.max(0, parseFloat(document.getElementById("npsMonthly")?.value) || 0);
+      const existing = Math.max(0, parseFloat(document.getElementById("npsExisting")?.value) || 0);
+      const returnRate = Math.max(0, parseFloat(document.getElementById("npsReturnRate")?.value) || 0);
+      const stepUp = Math.max(0, parseFloat(document.getElementById("npsStepUp")?.value) || 0);
+      const rawAnnuityPct = Math.max(0, Math.min(100, parseFloat(document.getElementById("npsAnnuityPct")?.value) || 0));
+      const annuityRate = Math.max(0, parseFloat(document.getElementById("npsAnnuityRate")?.value) || 0);
+
+      const years = Math.max(0, exitAge - curAge);
+      const monthlyRate = (returnRate / 100) / 12;
+
+      let totalInvested = existing;
+      let balance = existing;
+      const rows = [];
+
+      for (let y = 1; y <= years; y++) {
+        const curMonthly = monthly * Math.pow(1 + stepUp / 100, y - 1);
+        let yrInv = 0;
+        for (let m = 1; m <= 12; m++) {
+          balance = (balance + curMonthly) * (1 + monthlyRate);
+          yrInv += curMonthly;
+        }
+        totalInvested += yrInv;
+        const estGains = Math.max(0, balance - totalInvested);
+        rows.push(
+          `<tr>` +
+            `<td>${y}</td>` +
+            `<td>${curAge + y}</td>` +
+            `<td>${fmtINR(Math.round(yrInv))}</td>` +
+            `<td>${fmtINR(Math.round(totalInvested))}</td>` +
+            `<td>${fmtINR(Math.round(estGains))}</td>` +
+            `<td class="emi-col-total">${fmtINR(Math.round(balance))}</td>` +
+          `</tr>`
+        );
+      }
+
+      const totalGains = Math.max(0, balance - totalInvested);
+
+      // Apply PFRDA 2026 Exit Rules:
+      // - Corpus <= ₹8L: 100% lump sum allowed (user's annuity % respected as-is)
+      // - Corpus > ₹12L: min 20% annuity (Non-Govt) or min 40% annuity (Govt)
+      let effAnnuityPct = rawAnnuityPct;
+      if (balance > 1200000) {
+        effAnnuityPct = Math.max(minMandatoryAnnuity, rawAnnuityPct);
+      }
+      const effLumpPct = Math.max(0, 100 - effAnnuityPct);
+      const annuityCorpus = balance * (effAnnuityPct / 100);
+      const lumpSum = balance - annuityCorpus;
+      const monthlyPension = (annuityCorpus * (annuityRate / 100)) / 12;
+
+      const totalEl = document.getElementById("npsTotalCorpusVal");
+      const tagEl = document.getElementById("npsTenureTag");
+      const invShort = document.getElementById("npsInvestedShort");
+      const gainsShort = document.getElementById("npsGainsShort");
+      const penShort = document.getElementById("npsPensionShort");
+      const lumpLbl = document.getElementById("npsLumpLbl");
+      const lumpVal = document.getElementById("npsLumpVal");
+      const lumpSub = document.getElementById("npsLumpSub");
+      const annLbl = document.getElementById("npsAnnuityLbl");
+      const annVal = document.getElementById("npsAnnuityVal");
+      const annSub = document.getElementById("npsAnnuitySub");
+      const tbody = document.getElementById("npsScheduleBody");
+      const tfoot = document.getElementById("npsScheduleFoot");
+      if (!totalEl) return;
+
+      totalEl.textContent = fmtINR(Math.round(balance));
+      if (tagEl) tagEl.textContent = `${years} ${years === 1 ? "yr" : "yrs"}`;
+      if (invShort) invShort.textContent = fmtInrCompact(totalInvested);
+      if (gainsShort) gainsShort.textContent = fmtInrCompact(totalGains);
+      if (penShort) penShort.textContent = `${fmtINR(Math.round(monthlyPension))}/mo`;
+
+      if (lumpLbl) lumpLbl.textContent = `Lump Sum (${effLumpPct.toFixed(0)}%)`;
+      if (lumpVal) lumpVal.textContent = fmtINR(Math.round(lumpSum));
+      if (lumpSub) {
+        if (balance <= 800000 && balance > 0) {
+          lumpSub.textContent = "≤₹8L: 100% lump sum allowed";
+        } else if (effLumpPct > 60) {
+          lumpSub.textContent = "60% tax-free · extra taxable";
+        } else {
+          lumpSub.textContent = "Tax-free u/s 10(12A)";
+        }
+      }
+
+      if (annLbl) annLbl.textContent = `Annuity (${effAnnuityPct.toFixed(0)}%)`;
+      if (annVal) annVal.textContent = fmtINR(Math.round(annuityCorpus));
+      if (annSub) annSub.textContent = `@ ${annuityRate}% p.a. · taxable`;
+
+      renderNpsPieChart(totalInvested, totalGains, balance);
+
+      if (tbody) tbody.innerHTML = rows.join("");
+      if (tfoot) {
+        tfoot.innerHTML = rows.length
+          ? `<tr>` +
+              `<td colspan="2">Total</td>` +
+              `<td>${fmtINR(Math.round(totalInvested - existing))}</td>` +
+              `<td>${fmtINR(Math.round(totalInvested))}</td>` +
+              `<td>${fmtINR(Math.round(totalGains))}</td>` +
+              `<td>${fmtINR(Math.round(balance))}</td>` +
+            `</tr>`
+          : "";
+      }
+    }
+
+    /* =====================================================================
        TOOLS PAGE TOP SLIDER (EDITABLE HEADINGS + REARRANGE TOOLS ACROSS HEADINGS)
        ===================================================================== */
     const TOOLS_SLIDER_KEY = "pt_v64_tools_slider";
@@ -16494,6 +16865,7 @@
       { slabId: "sq-pf",      toolKey: "pf",      name: "PF Calculator",    defaultHeading: "finance" },
       { slabId: "sq-inflation", toolKey: "inflation", name: "Inflation",        defaultHeading: "finance" },
       { slabId: "sq-sip",       toolKey: "sip",       name: "SIP Calculator",   defaultHeading: "finance" },
+      { slabId: "sq-nps",       toolKey: "nps",       name: "NPS Calculator",   defaultHeading: "finance" },
       { slabId: "sq-age",     toolKey: "age",     name: "Age Calculator",   defaultHeading: "datetime" },
       { slabId: "sq-days",      toolKey: "days",      name: "Days Calculator",  defaultHeading: "datetime" },
       { slabId: "sq-dayfinder", toolKey: "dayfinder", name: "Day Finder",       defaultHeading: "datetime" },
